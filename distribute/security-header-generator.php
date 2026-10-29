@@ -27,7 +27,7 @@ define('WPSH_DIRNAME', basename(dirname(__FILE__)));
 define('WPSH_FILENAME', basename(__FILE__));
 
 // setup the plugin version
-define('WPSH_VERSION', '6.0.86');
+define('WPSH_VERSION', '6.1.04');
 
 // Require our primary
 require(dirname(__FILE__) . '/work/common.php');

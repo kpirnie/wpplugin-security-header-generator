@@ -32,7 +32,7 @@ class ComposerAutoloaderInit2f689f97c3bf559676183dcf74a1aef8
         call_user_func(\Composer\Autoload\ComposerStaticInit2f689f97c3bf559676183dcf74a1aef8::getInitializer($loader));
 
         $loader->setClassMapAuthoritative(true);
-        $loader->setApcuPrefix('8aa4a2befe7c99d59167');
+        $loader->setApcuPrefix('fa5584cc676c79614554');
         $loader->register(true);
 
         return $loader;

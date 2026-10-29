@@ -1,13 +1,13 @@
 <?php return array(
     'root' => array(
         'name' => 'kevinpirnie/security-header-generator',
-        'pretty_version' => '6.1.04',
-        'version' => '6.1.04.0',
+        'pretty_version' => '6.0.23',
+        'version' => '6.0.23.0',
         'reference' => null,
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
-        'dev' => false,
+        'dev' => true,
     ),
     'versions' => array(
         'kevinpirnie/kpt-wpfieldframework' => array(
@@ -20,8 +20,8 @@
             'dev_requirement' => false,
         ),
         'kevinpirnie/security-header-generator' => array(
-            'pretty_version' => '6.1.04',
-            'version' => '6.1.04.0',
+            'pretty_version' => '6.0.23',
+            'version' => '6.0.23.0',
             'reference' => null,
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
