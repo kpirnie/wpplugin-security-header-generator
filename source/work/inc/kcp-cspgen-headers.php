@@ -695,18 +695,37 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
                     $_unsafe = $_group[$_val['id'] . '_allow_unsafe'] ?? array();
                 }
 
-                // manage the "extras" flags
+                // none must be the only source expression
                 $_unsafe = (array) $_unsafe;
-                $_us = $this->manage_extras($_unsafe);
+                if (in_array(3, $_unsafe)) {
+                    $_ret .= $_key . " 'none'; ";
+                    continue;
+                }
+
+                // remove extras the browser cannot use on this directive
+                $_removed = array();
+                if (! in_array($_key, ['default-src', 'script-src'], true)) {
+                    $_removed = [2, 7];
+                }
+                if ($_key === 'script-src-attr') {
+                    $_removed[] = 6;
+                }
+
+                $_us = $this->manage_extras(array_diff($_unsafe, $_removed));
 
                 // only allow nonces on script and style elements
                 if (
-                    $_allow_nonce && in_array(8, $_unsafe) && ! in_array(3, $_unsafe)
+                    $_allow_nonce && in_array(8, $_unsafe)
                     && in_array($_key, ['script-src', 'script-src-elem', 'style-src', 'style-src-elem'], true)
                 ) {
                     $_us .= " 'nonce-" . self::get_csp_nonce() . "' ";
                     $_has_nonce = true;
                     $_nonce_scripts = $_nonce_scripts || in_array($_key, ['script-src', 'script-src-elem'], true);
+                }
+
+                // keep an existing restricted source list from falling back to another directive
+                if ($_us === '' && empty($_uris) && array_intersect($_unsafe, $_removed)) {
+                    $_us = " 'none' ";
                 }
 
                 // append it to the output string only if there is something to append
@@ -932,7 +951,7 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
                     }
 
                     // check for the wasm unsafe eval
-                    if (in_array(7, $_extras)) {
+                    if (in_array(7, $_extras) && ! in_array(2, $_extras)) {
 
                         // append
                         $_us .= " 'wasm-unsafe-eval' ";

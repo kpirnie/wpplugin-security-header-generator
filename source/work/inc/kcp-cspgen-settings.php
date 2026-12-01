@@ -430,6 +430,10 @@ if (! class_exists('KCP_CSPGEN_Settings')) {
                         $_description .= ' ' . __('When both Inline and Nonce are enabled on the same directive, browsers that support nonces ignore Inline.', 'security-header-generator');
                     }
 
+                    if (in_array($k, ['script-src', 'script-src-elem'], true)) {
+                        $_description .= ' ' . __('Strict Dynamic causes supporting browsers to ignore script host and scheme sources, including Self. Authorize the initial scripts with a nonce or hash before enabling it. Source allowlists can still help older browsers.', 'security-header-generator');
+                    }
+
                     // add it to the array
                     $dir_arr[] = [
                         'id' => sprintf('csp_group_%s', $v['id']),
@@ -638,10 +642,15 @@ if (! class_exists('KCP_CSPGEN_Settings')) {
             // setup a returnable array
             $_ret = array();
 
-            // if the item does not need inline or eval
+            // base-uri does not use the inline keyword
             if ($_item != 'generate_csp_custom_baseuri') {
                 $_ret[1] = __('Inline', 'security-header-generator');
+            }
+
+            // eval permissions come from script-src or its default-src fallback
+            if (in_array($_item, ['generate_csp_custom_defaults', 'generate_csp_custom_scripts'], true)) {
                 $_ret[2] = __('Eval', 'security-header-generator');
+                $_ret[7] = __('WASM Unsafe Eval', 'security-header-generator');
             }
 
             // script and style directives get the hash and sample keywords
@@ -650,10 +659,9 @@ if (! class_exists('KCP_CSPGEN_Settings')) {
                 $_ret[5] = __('Report Sample', 'security-header-generator');
             }
 
-            // script directives also get the strict-dynamic and wasm keywords
-            if (str_starts_with($_item, 'generate_csp_custom_scripts')) {
+            // strict-dynamic applies to scripts, including script elements
+            if (in_array($_item, ['generate_csp_custom_scripts', 'generate_csp_custom_scripts_elem'], true)) {
                 $_ret[6] = __('Strict Dynamic', 'security-header-generator');
-                $_ret[7] = __('WASM Unsafe Eval', 'security-header-generator');
             }
 
             // only script and style elements can use a nonce

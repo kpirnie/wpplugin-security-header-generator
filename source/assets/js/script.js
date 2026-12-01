@@ -61,8 +61,8 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Wire up the "None" mutual-exclusion logic for CSP checkboxes
-    handleNoneCSP();
+    // Wire up mutual exclusion for CSP checkboxes
+    handleCspCheckboxes();
 });
 
 // Handle preset selection
@@ -189,9 +189,8 @@ function restoreFields(checkbox) {
     }
 }
 
-// Mutual exclusion: "None" (value=3) clears other checkboxes (and backs up the
-// text field); checking anything else unchecks "None" (and restores the text field).
-function handleNoneCSP() {
+// Keep None exclusive and allow only one of the two Eval options.
+function handleCspCheckboxes() {
     document.addEventListener('change', function (e) {
         const target = e.target;
 
@@ -204,21 +203,26 @@ function handleNoneCSP() {
         const isNone   = target.value === '3';
         const checked  = target.checked;
 
-        if (isNone && checked) {
-            // "None" checked → uncheck everything else and clear the text field
-            siblings.forEach(function (cb) {
-                if (cb !== target) cb.checked = false;
-            });
-            backupAndClearFields(target);
-
-        } else if (!isNone && checked) {
-            // Something else checked → uncheck "None" and restore the text field
-            siblings.forEach(function (cb) {
-                if (cb.value === '3') cb.checked = false;
-            });
-            if (Object.keys(cspFieldBackups).length > 0) {
+        if (isNone) {
+            if (checked) {
+                siblings.forEach(function (cb) {
+                    if (cb !== target) cb.checked = false;
+                });
+                backupAndClearFields(target);
+            } else {
                 restoreFields(target);
             }
+            return;
+        }
+
+        if (checked) {
+            const conflictingEval = { '2': '7', '7': '2' }[target.value];
+            siblings.forEach(function (cb) {
+                if (cb.value === '3' || cb.value === conflictingEval) {
+                    cb.checked = false;
+                }
+            });
+            restoreFields(target);
         }
     });
 }
