@@ -3,7 +3,7 @@ Contributors: kevp75
 Donate link: https://paypal.me/kevinpirnie
 Tags: security, security headers, content security policy, permissions, permissions policy
 Requires at least: 6.0.9
-Tested up to: 7.1.2
+Tested up to: 7.2
 Requires PHP: 8.2
 Stable tag: 6.1.04
 License: GPLv3
