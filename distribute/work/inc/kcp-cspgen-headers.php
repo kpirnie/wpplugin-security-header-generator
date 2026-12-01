@@ -270,8 +270,12 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
                 // pull a directive from the group, falling back to the legacy flat key
                 $_sts_opt = fn(string $_k) => array_key_exists($_k, $_sts) ? $_sts[$_k] : get_our_option($_k);
 
-                // get our directives, and set defaults if they are not set
-                $_age = ($_sts_opt('include_sts_max_age')) ? $_sts_opt('include_sts_max_age') : 31536000;
+                // keep an explicit zero so browsers can clear HSTS
+                $_age = $_sts_opt('include_sts_max_age');
+                if ((! is_int($_age) && ! is_string($_age)) || ! preg_match('/\A[0-9]+\z/', (string) $_age)) {
+                    $_age = 31536000;
+                }
+
                 $_include = ($_sts_opt('include_sts_subdomains')) ? 'includeSubdomains;' : '';
                 $_preload = ($_sts_opt('include_sts_preload')) ? 'preload;' : '';
 
