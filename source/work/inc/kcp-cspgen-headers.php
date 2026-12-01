@@ -31,6 +31,21 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
     class KCP_CSPGEN_Headers
     {
 
+        /**
+         * Get the CSP nonce for the current response.
+         *
+         * @access public
+         * @return string The base64-encoded CSP nonce.
+         */
+        public static function get_csp_nonce(): string
+        {
+
+            // reuse the same nonce for the header and tags in this response
+            static $_nonce = null;
+
+            return $_nonce ??= base64_encode(random_bytes(16));
+        }
+
         /** 
          * kp_process_headers
          * 
@@ -132,7 +147,7 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
                     add_filter('rest_pre_serve_request', function ($value) {
 
                         // get our generated headers
-                        $_gen_headers = $this->kp_populate_header_array();
+                        $_gen_headers = $this->kp_populate_header_array(false);
 
                         // loop over the generated header and add it
                         foreach ($_gen_headers as $_k => $_v) {
@@ -201,10 +216,11 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
          * @author Kevin Pirnie <me@kpirnie.com>
          * @package Kevin's Security Header Generator
          * 
+         * @param bool $_allow_nonce Whether this response can use CSP nonces
          * @return array Returns an array of all headers configured
          * 
          */
-        private function kp_populate_header_array(): array
+        private function kp_populate_header_array(bool $_allow_nonce = true): array
         {
 
             // setup the return array
@@ -532,7 +548,13 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
                     $_chunk = '';
 
                     // generate our full CSP, if we're configured to do so
-                    $_chunk .= $this->kp_csp_builder();
+                    $_has_nonce = false;
+                    $_chunk .= $this->kp_csp_builder($_allow_nonce, $_has_nonce);
+
+                    // do not let a cache reuse a response nonce
+                    if ($_has_nonce) {
+                        $_ret['Cache-Control'] = 'private, no-store';
+                    }
 
                     // include cross contect securtiy Policy setting
                     $_apply_upgrade = filter_var(get_our_option('include_upgrade_insecure'), FILTER_VALIDATE_BOOLEAN);
@@ -609,10 +631,12 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
          * @author Kevin Pirnie <me@kpirnie.com>
          * @package Kevin's Security Header Generator
          * 
+         * @param bool $_allow_nonce Whether this response can use CSP nonces
+         * @param bool $_has_nonce Whether the policy includes a nonce
          * @return string Returns the generated string
          * 
          */
-        private function kp_csp_builder(): string
+        private function kp_csp_builder(bool $_allow_nonce, bool &$_has_nonce): string
         {
 
             // implement the hook
@@ -620,6 +644,9 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
 
             // setup our return string
             $_ret = '';
+
+            // track whether to add the nonce to WordPress inline script tags
+            $_nonce_scripts = false;
 
             // get the allowed directives
             $_directives = KCP_CSPGEN_Configs::get_csp_directives();
@@ -645,14 +672,22 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
                     $_unsafe = $_group[$_val['id'] . '_allow_unsafe'] ?? array();
                 }
 
-                // hold an unsafe string
-                $_us = '';
+                // manage the "extras" flags
+                $_unsafe = (array) $_unsafe;
+                $_us = $this->manage_extras($_unsafe);
+
+                // only allow nonces on script and style elements
+                if (
+                    $_allow_nonce && in_array(8, $_unsafe) && ! in_array(3, $_unsafe)
+                    && in_array($_key, ['script-src', 'script-src-elem', 'style-src', 'style-src-elem'], true)
+                ) {
+                    $_us .= " 'nonce-" . self::get_csp_nonce() . "' ";
+                    $_has_nonce = true;
+                    $_nonce_scripts = $_nonce_scripts || in_array($_key, ['script-src', 'script-src-elem'], true);
+                }
 
                 // append it to the output string only if there is something to append
                 if (! empty($_uris)) {
-
-                    // manage the "extras" flags
-                    $_us = $this->manage_extras((array) $_unsafe);
 
                     // special case: sandbox directive expects an array of tokens
                     if ($_val['id'] == 'generate_csp_custom_sandbox') {
@@ -665,17 +700,19 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
 
                     // append the directive
                     $_ret .= $_key . " " . $_us . $this->remove_duplicates((string) $_uris) . "; ";
-                } else {
+                } elseif (! empty($_us)) {
 
-                    // manage the "extras" flags
-                    $_us = $this->manage_extras((array) $_unsafe);
-
-                    // only append if extras are set
-                    if (! empty($_us)) {
-
-                        $_ret .= $_key . " " . $_us . "; ";
-                    }
+                    $_ret .= $_key . " " . $_us . "; ";
                 }
+            }
+
+            // add the same nonce to inline scripts printed through WordPress
+            if ($_nonce_scripts) {
+                add_filter('wp_inline_script_attributes', static function (array $_attributes): array {
+                    $_attributes['nonce'] = self::get_csp_nonce();
+
+                    return $_attributes;
+                });
             }
 
             // the reporting endpoint doubles as a report-uri fallback for browsers without report-to support

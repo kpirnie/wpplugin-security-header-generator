@@ -392,6 +392,18 @@ if (! class_exists('KCP_CSPGEN_Settings')) {
                     // proceed with the rest
                 } else {
 
+                    // explain how the nonce option applies to inline tags
+                    $_description = $v['desc'];
+                    if (in_array($k, ['style-src', 'style-src-elem'], true)) {
+                        $_description .= ' ' . __('WordPress does not automatically add CSP nonces to inline styles. To use Nonce, print trusted style tags from your theme or plugin and set their nonce attribute to esc_attr(KCP_CSPGEN_Headers::get_csp_nonce()). Bypass full-page caching for responses that use a nonce.', 'security-header-generator');
+                    } elseif (in_array($k, ['script-src', 'script-src-elem'], true)) {
+                        $_description .= ' ' . __('Nonce applies automatically to scripts printed through the WordPress inline script API. Bypass full-page caching for responses that use a nonce.', 'security-header-generator');
+                    }
+
+                    if (in_array($k, ['script-src', 'script-src-elem', 'style-src', 'style-src-elem'], true)) {
+                        $_description .= ' ' . __('When both Inline and Nonce are enabled on the same directive, browsers that support nonces ignore Inline.', 'security-header-generator');
+                    }
+
                     // add it to the array
                     $dir_arr[] = [
                         'id' => sprintf('csp_group_%s', $v['id']),
@@ -407,7 +419,7 @@ if (! class_exists('KCP_CSPGEN_Settings')) {
                             [
                                 'id' => sprintf('%s_allow_unsafe', $v['id']),
                                 'type' => 'checkboxes',
-                                'description' => $v['desc'], // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText
+                                'description' => $_description,
                                 'options' => $this->manage_extras($v['id']),
                                 'inline' => true,
                             ],
@@ -616,6 +628,11 @@ if (! class_exists('KCP_CSPGEN_Settings')) {
             if (str_starts_with($_item, 'generate_csp_custom_scripts')) {
                 $_ret[6] = __('Strict Dynamic', 'security-header-generator');
                 $_ret[7] = __('WASM Unsafe Eval', 'security-header-generator');
+            }
+
+            // only script and style elements can use a nonce
+            if (in_array($_item, ['generate_csp_custom_scripts', 'generate_csp_custom_scripts_elem', 'generate_csp_custom_styles', 'generate_csp_custom_styles_elem'], true)) {
+                $_ret[8] = __('Nonce', 'security-header-generator');
             }
 
             // by default all items need these
