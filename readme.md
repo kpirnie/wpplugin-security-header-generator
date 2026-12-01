@@ -133,7 +133,7 @@ For complex CSP configurations or professional assistance, contact the developer
 
 ## Contributing
 
-The Security Header Generator is open source software. Contributions are welcome!
+See the [contribution guide](CONTRIBUTING.md) for development setup, issue reports, and pull requests.
 
 - **Browse the code**: [Plugin Trac](https://plugins.trac.wordpress.org/browser/security-header-generator/)
 - **SVN Repository**: [Security Header Generator SVN](https://plugins.svn.wordpress.org/security-header-generator/)
@@ -144,7 +144,7 @@ Help translate the plugin into your language at [WordPress Translate](https://tr
 
 ## Security
 
-This plugin implements security best practices and is regularly updated to maintain compatibility with the latest WordPress versions and security standards. All headers and policies are implemented following current web security guidelines and MDN documentation.
+Report vulnerabilities privately using the instructions in the [security policy](SECURITY.md).
 
 ## License
 
