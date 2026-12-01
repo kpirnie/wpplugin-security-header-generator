@@ -291,6 +291,32 @@ if (! class_exists('KCP_CSPGEN_Settings')) {
                     ],
                 ],
                 [
+                    'id' => 'csp_require_trusted_types',
+                    'type' => 'switch',
+                    'label' => __('Require Trusted Types?', 'security-header-generator'),
+                    'description' => __('Requires Trusted Types at supported JavaScript injection sinks. Start with Report Only to check theme and plugin compatibility before enforcing.', 'security-header-generator'),
+                    'on_label' => __('Yes', 'security-header-generator'),
+                    'off_label' => __('No', 'security-header-generator'),
+                    'default' => false,
+                    'conditional' => [
+                        'field' => 'generate_csp',
+                        'value' => true,
+                        'condition' => '==',
+                    ],
+                ],
+                [
+                    'id' => 'csp_trusted_types_policies',
+                    'type' => 'text',
+                    'label' => __('Trusted Types Policy Names', 'security-header-generator'),
+                    'sanitize' => [KCP_CSPGEN_Headers::class, 'sanitize_trusted_types_policies'],
+                    'description' => __("Enter a space-delimited list of policy names. Use * to allow any name, 'allow-duplicates' to permit repeated names, or 'none' by itself to block policy creation. Leave blank to omit the policy-name restriction.", 'security-header-generator'),
+                    'conditional' => [
+                        'field' => 'generate_csp',
+                        'value' => true,
+                        'condition' => '==',
+                    ],
+                ],
+                [
                     'id' => 'apply_csp_to_admin',
                     'type' => 'switch',
                     'label' => __('Apply it to the Admin?', 'security-header-generator'),

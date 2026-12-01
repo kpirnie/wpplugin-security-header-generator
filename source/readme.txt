@@ -50,6 +50,10 @@ Nonce is an opt-in option for `script-src`, `script-src-elem`, `style-src`, and 
 
 Scripts rendered through the WordPress inline script attribute hook receive the nonce automatically. For hardcoded script tags and trusted inline style tags, your theme or plugin must set the nonce attribute using `esc_attr(KCP_CSPGEN_Headers::get_csp_nonce())`. WordPress does not automatically add nonces to inline style tags. Use the current response's nonce each time and configure full-page caches and CDNs to bypass responses that use it. Nonces apply to script and style elements. Inline event handlers and style attributes use their attribute directives.
 
+= How do I enable Trusted Types? =
+
+In the CSP Headers tab, turn on Require Trusted Types? to require Trusted Types at supported JavaScript injection sinks. Trusted Types Policy Names can independently restrict policy creation. Start with Report Only? to check theme and plugin compatibility before enforcing.
+
 = How can I upgrade insecure resource requests to HTTPS? =
 
 In the Standard Headers tab, turn on Upgrade Insecure Requests and save your settings.

@@ -94,6 +94,10 @@ The plugin adds the nonce to scripts rendered through WordPress's inline script 
 
 Nonces apply to elements. Inline event handlers and `style=""` attributes are governed by their attribute directives. The plugin sends `Cache-Control: private, no-store` with nonce-bearing responses. Configure any full-page cache or CDN that can serve HTML before WordPress to bypass those pages.
 
+### Trusted Types
+
+In **CSP Headers**, enable **Require Trusted Types?** to require Trusted Types at supported JavaScript injection sinks. **Trusted Types Policy Names** can independently restrict the policies your theme and plugins may create. Leave that field blank to omit the restriction. Start in **Report Only?** mode and check your site for violations before enforcing. Browsers without Trusted Types support continue applying the rest of your CSP.
+
 ## Requirements
 
 - **WordPress**: 6.9 or higher

@@ -46,6 +46,29 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
             return $_nonce ??= base64_encode(random_bytes(16));
         }
 
+        /**
+         * Validate the Trusted Types policy-name list.
+         *
+         * @access public
+         * @param mixed $_value The configured policy-name list.
+         * @return string The validated list or an empty string.
+         */
+        public static function sanitize_trusted_types_policies(mixed $_value): string
+        {
+
+            if (! is_string($_value)) {
+                return '';
+            }
+
+            // the policy names are case-sensitive and can contain percent signs
+            $_value = trim($_value, " \t");
+            $_expression = "(?:[A-Za-z0-9#=_/@.%-]+|\\*|'allow-duplicates')";
+
+            return $_value === "'none'" || preg_match("~\\A{$_expression}(?:[ \\t]+{$_expression})*\\z~", $_value)
+                ? $_value
+                : '';
+        }
+
         /** 
          * kp_process_headers
          * 
@@ -713,6 +736,17 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
 
                     return $_attributes;
                 });
+            }
+
+            // require trusted types at script sinks when enabled
+            if (filter_var(get_our_option('csp_require_trusted_types'), FILTER_VALIDATE_BOOLEAN)) {
+                $_ret .= "require-trusted-types-for 'script'; ";
+            }
+
+            // limit which trusted types policies can be created when configured
+            $_policies = self::sanitize_trusted_types_policies(get_our_option('csp_trusted_types_policies'));
+            if ($_policies !== '') {
+                $_ret .= 'trusted-types ' . $_policies . '; ';
             }
 
             // the reporting endpoint doubles as a report-uri fallback for browsers without report-to support
