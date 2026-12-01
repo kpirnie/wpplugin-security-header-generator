@@ -145,7 +145,7 @@ This plugin implements security best practices and is regularly updated to maint
 
 ## License
 
-The repository includes an [MIT license](LICENSE). The packaged WordPress plugin declares [GPL v3 or later](source/LICENSE).
+This plugin is licensed under the [MIT License](LICENSE).
 
 ---
 

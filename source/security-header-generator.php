@@ -13,8 +13,8 @@ Requires at least: 6.0.9
 Requires PHP: 8.2
 Version: 6.1.04
 Text Domain: security-header-generator
-License: GPLv3
-License URI: https://www.gnu.org/licenses/gpl-3.0.html
+License: MIT
+License URI: https://opensource.org/license/mit
 */
 
 // setup the full page to this plugin

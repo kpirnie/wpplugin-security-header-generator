@@ -6,8 +6,8 @@ Requires at least: 6.0.9
 Tested up to: 7.2
 Requires PHP: 8.2
 Stable tag: 6.1.04
-License: GPLv3
-License URI: https://www.gnu.org/licenses/gpl-3.0.html
+License: MIT
+License URI: https://opensource.org/license/mit
  
 This plugin generates the proper security HTTP response headers to keep your site secured.
  
