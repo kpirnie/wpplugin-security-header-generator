@@ -31,7 +31,7 @@ if (! current_user_can('manage_options')) {
 
 <ul class="the_list">
     <li>
-        <h3><?php esc_html_e('Standard Security Headers Tab', 'security-header-generator'); ?></h3>
+        <h3><?php esc_html_e('Standard Headers Tab', 'security-header-generator'); ?></h3>
         <p><?php esc_html_e('This tab controls the basic security headers that protect your website from common attacks and vulnerabilities.', 'security-header-generator'); ?></p>
         <ul class="the_list">
             <li>
@@ -43,7 +43,7 @@ if (! current_user_can('manage_options')) {
             <li>
                 <strong><?php esc_html_e('Apply to the REST API', 'security-header-generator'); ?></strong>
                 <ul class="the_list">
-                    <li><?php echo wp_kses_post(__('Choose whether to apply these headers to your WordPress REST API. <strong>NOTE:</strong> Because of how WordPress works, enabling this will also apply headers to the admin areas. Test thoroughly after enabling to ensure nothing breaks.', 'security-header-generator')); ?></li>
+                    <li><?php echo wp_kses_post(__('Apply the configured headers to WordPress REST API responses. Enabling this also replaces the default WordPress REST CORS handler, so review your CORS settings if clients call the API from another origin.', 'security-header-generator')); ?></li>
                 </ul>
             </li>
             <li>
@@ -61,7 +61,7 @@ if (! current_user_can('manage_options')) {
                     <li>
                         <?php esc_html_e('Configuration options:', 'security-header-generator'); ?>
                         <ul class="the_list">
-                            <li><strong><?php esc_html_e('Cache Age:', 'security-header-generator'); ?></strong> <?php esc_html_e('How long (in seconds) browsers should remember to only use HTTPS. Default is 31536000 (1 year).', 'security-header-generator'); ?></li>
+                            <li><strong><?php esc_html_e('Cache Age:', 'security-header-generator'); ?></strong> <?php esc_html_e('How long browsers should remember to use HTTPS, in seconds. The default is 31536000 (one year). To clear a cached HSTS policy for this host, keep HSTS enabled and save 0, then visit the site over HTTPS.', 'security-header-generator'); ?></li>
                             <li><strong><?php esc_html_e('Include Subdomains:', 'security-header-generator'); ?></strong> <?php esc_html_e('Apply this rule to all subdomains (like blog.yoursite.com, shop.yoursite.com). Only enable if ALL your subdomains use HTTPS.', 'security-header-generator'); ?></li>
                             <li><strong><?php esc_html_e('Preload:', 'security-header-generator'); ?></strong> <?php esc_html_e('Submit your site to browsers\' preload lists for maximum security. If enabled, change Cache Age to 63072000 (2 years). Learn more:', 'security-header-generator'); ?> <a href="https://hstspreload.org/" target="_blank">https://hstspreload.org/</a></li>
                         </ul>
@@ -230,7 +230,7 @@ if (! current_user_can('manage_options')) {
                 <strong><?php esc_html_e('Force Downloads', 'security-header-generator'); ?></strong>
                 <ul class="the_list">
                     <li>
-                        <?php esc_html_e('Forces certain files to be downloaded rather than opened directly in the browser. This adds an extra layer of security for file handling.', 'security-header-generator'); ?>
+                        <?php esc_html_e('Sends the legacy X-Download-Options header, which controls how Internet Explorer handles file downloads.', 'security-header-generator'); ?>
                         <ul class="the_list">
                             <li><?php esc_html_e('Learn more:', 'security-header-generator'); ?> <a target="_blank" href="https://www.nwebsec.com/HttpHeaders/SecurityHeaders/XDownloadOptions">https://www.nwebsec.com/HttpHeaders/SecurityHeaders/XDownloadOptions</a></li>
                         </ul>
@@ -241,7 +241,7 @@ if (! current_user_can('manage_options')) {
                 <strong><?php esc_html_e('Cross Domain Origins', 'security-header-generator'); ?></strong>
                 <ul class="the_list">
                     <li>
-                        <?php esc_html_e('Blocks cross-domain access for PDFs and Flash content embedded on your site. This prevents certain types of attacks using these file types.', 'security-header-generator'); ?>
+                        <?php esc_html_e('Sends the legacy X-Permitted-Cross-Domain-Policies header to clients that honor Adobe-style cross-domain policies.', 'security-header-generator'); ?>
                         <ul class="the_list">
                             <li>
                                 <?php esc_html_e('Learn more:', 'security-header-generator'); ?>
@@ -255,7 +255,7 @@ if (! current_user_can('manage_options')) {
                 <strong><?php esc_html_e('Upgrade Insecure Requests', 'security-header-generator'); ?></strong>
                 <ul class="the_list">
                     <li>
-                        <?php esc_html_e('Automatically upgrades all insecure (HTTP) requests to secure (HTTPS) requests. This ensures all resources load securely even if old links reference HTTP.', 'security-header-generator'); ?>
+                        <?php esc_html_e('Instructs browsers to request eligible HTTP resources over HTTPS. The resource must be available over HTTPS.', 'security-header-generator'); ?>
                         <ul class="the_list">
                             <li>
                                 <?php esc_html_e('Learn more:', 'security-header-generator'); ?>
@@ -334,7 +334,7 @@ if (! current_user_can('manage_options')) {
     </li>
 
     <li>
-        <h3><?php esc_html_e('Content Security Policy Tab', 'security-header-generator'); ?></h3>
+        <h3><?php esc_html_e('CSP Headers Tab', 'security-header-generator'); ?></h3>
         <p><?php esc_html_e('Content Security Policy (CSP) is an advanced security feature that controls which external resources your website can load. This prevents many types of attacks including Cross-Site Scripting (XSS).', 'security-header-generator'); ?></p>
         <ul class="the_list">
             <li>
@@ -373,6 +373,25 @@ if (! current_user_can('manage_options')) {
                 </ul>
             </li>
             <li>
+                <strong><?php esc_html_e('Inline Script and Style Nonces', 'security-header-generator'); ?></strong>
+                <ul class="the_list">
+                    <li><?php echo wp_kses_post(__('Enable Nonce for <code>script-src</code>, <code>script-src-elem</code>, <code>style-src</code>, or <code>style-src-elem</code>. When set, an element directive takes precedence over its base directive. Nonces apply to elements only, so inline event handlers and style attributes use their own rules.', 'security-header-generator')); ?></li>
+                    <li><?php esc_html_e('The plugin adds the nonce to scripts printed through the WordPress inline script API. Set the matching nonce yourself on trusted script or style tags printed directly by your theme or plugin. WordPress has no automatic nonce hook for inline styles.', 'security-header-generator'); ?></li>
+                    <li>
+                        <?php esc_html_e('Use the current response’s nonce in your theme or plugin:', 'security-header-generator'); ?>
+                        <code><?php echo esc_html('<style nonce="<?php echo esc_attr(KCP_CSPGEN_Headers::get_csp_nonce()); ?>">'); ?></code>
+                    </li>
+                    <li><?php echo wp_kses_post(__('When Nonce and Inline are both enabled on a directive, browsers that support nonces ignore <code>unsafe-inline</code>. Bypass full-page caching for nonce-bearing responses so the header and markup use a fresh matching nonce.', 'security-header-generator')); ?></li>
+                </ul>
+            </li>
+            <li>
+                <strong><?php esc_html_e('Trusted Types', 'security-header-generator'); ?></strong>
+                <ul class="the_list">
+                    <li><?php esc_html_e('Enable Require Trusted Types to require trusted values at supported JavaScript injection sinks. Start in Report Only mode and check your theme and plugins for violations before enforcing.', 'security-header-generator'); ?></li>
+                    <li><?php echo wp_kses_post(__('Trusted Types Policy Names restricts which policies scripts can create. Enter space-separated policy names, leave it blank to omit the restriction, or enter <code>\'none\'</code> by itself to block policy creation.', 'security-header-generator')); ?></li>
+                </ul>
+            </li>
+            <li>
                 <strong><?php esc_html_e('CSP Presets', 'security-header-generator'); ?></strong>
                 <ul class="the_list">
                     <li><?php esc_html_e('Quick start templates are available to help you configure CSP for common scenarios:', 'security-header-generator'); ?></li>
@@ -398,14 +417,14 @@ if (! current_user_can('manage_options')) {
                     </li>
                     <li>
                         <strong><?php esc_html_e('Important:', 'security-header-generator'); ?></strong>
-                        <?php esc_html_e('Selecting a preset will immediately populate all CSP fields and clear any previous values. Make sure to save your current configuration before trying a preset if you want to keep it.', 'security-header-generator'); ?>
+                        <?php esc_html_e('Selecting a preset replaces the directive source fields and checkboxes in the form. Export your current settings first if you want to keep a copy.', 'security-header-generator'); ?>
                     </li>
                 </ul>
             </li>
             <li>
                 <strong><?php esc_html_e('Understanding CSP Directive Configuration', 'security-header-generator'); ?></strong>
                 <ul class="the_list">
-                    <li><?php esc_html_e('Each CSP directive (like script-src, style-src, etc.) has two configuration sections:', 'security-header-generator'); ?></li>
+                    <li><?php esc_html_e('Source-list directives such as script-src and style-src have a source field and extra settings checkboxes.', 'security-header-generator'); ?></li>
                     <li>
                         <strong>1. <?php esc_html_e('Source Field (Left Side):', 'security-header-generator'); ?></strong>
                         <ul class="the_list">
@@ -417,14 +436,14 @@ if (! current_user_can('manage_options')) {
                     <li>
                         <strong>2. <?php esc_html_e('Extra Settings Checkboxes (Right Side):', 'security-header-generator'); ?></strong>
                         <ul class="the_list">
-                            <li><strong>Self:</strong> <?php esc_html_e('Allow resources from your own domain (recommended for most directives)', 'security-header-generator'); ?></li>
+                            <li><strong>Self:</strong> <?php esc_html_e('Include the same origin as the page, including its scheme, host, and port.', 'security-header-generator'); ?></li>
                             <li><strong>Inline:</strong> <?php echo wp_kses_post(__('Allow inline styles/scripts embedded in your HTML. <strong>Warning:</strong> This reduces security and should only be used if necessary.', 'security-header-generator')); ?></li>
-                            <li><strong>Eval:</strong> <?php echo wp_kses_post(__('Allow JavaScript eval() function. <strong>Warning:</strong> This reduces security and should only be used if necessary.', 'security-header-generator')); ?></li>
+                            <li><strong>Eval:</strong> <?php echo wp_kses_post(__('Allow JavaScript string evaluation and WebAssembly compilation. Available on <code>script-src</code> and its <code>default-src</code> fallback.', 'security-header-generator')); ?></li>
                             <li><strong>Unsafe Hashes:</strong> <?php echo wp_kses_post(__('Allow hashes in the source list to also match inline event handlers and <code>style</code> attributes. Script and style directives only.', 'security-header-generator')); ?></li>
                             <li><strong>Report Sample:</strong> <?php esc_html_e('Include the first part of the offending code in violation reports, which makes blocked inline scripts/styles much easier to track down. Script and style directives only.', 'security-header-generator'); ?></li>
                             <li><strong>Strict Dynamic:</strong> <?php echo wp_kses_post(__('Trust scripts loaded by an already-trusted script. When used, browsers ignore domain allow-lists and <code>\'self\'</code> for this directive, so only use it with hashes or nonces. Script directives only.', 'security-header-generator')); ?></li>
-                            <li><strong>WASM Unsafe Eval:</strong> <?php esc_html_e('Allow WebAssembly to compile and run without allowing JavaScript eval(). Script directives only.', 'security-header-generator'); ?></li>
-                            <li><strong>None:</strong> <?php esc_html_e('Block ALL sources for this directive (overrides everything else). Use this to completely disable a resource type.', 'security-header-generator'); ?></li>
+                            <li><strong>WASM Unsafe Eval:</strong> <?php esc_html_e('Allow WebAssembly compilation. Choose either Eval or WASM Unsafe Eval on script-src or default-src.', 'security-header-generator'); ?></li>
+                            <li><strong>None:</strong> <?php esc_html_e('Block all sources for this directive. This overrides the source field and every other checkbox for the directive.', 'security-header-generator'); ?></li>
                         </ul>
                     </li>
                 </ul>
@@ -433,7 +452,7 @@ if (! current_user_can('manage_options')) {
     </li>
 
     <li>
-        <h3><?php esc_html_e('Permissions Policy Tab', 'security-header-generator'); ?></h3>
+        <h3><?php esc_html_e('Permissions Headers Tab', 'security-header-generator'); ?></h3>
         <p><?php esc_html_e('Permissions Policy (formerly Feature Policy) controls which browser features and APIs your website and embedded content can use. This prevents malicious scripts from accessing sensitive features like camera, microphone, or geolocation.', 'security-header-generator'); ?></p>
         <ul class="the_list">
             <li>
@@ -449,7 +468,7 @@ if (! current_user_can('manage_options')) {
                         </ul>
                     </li>
                     <li>
-                        <?php echo wp_kses_post(__('If you select "Source", enter full URLs with protocol: <code>https://example.com https://trusted-site.com</code>', 'security-header-generator')); ?>
+                        <?php echo wp_kses_post(__('For Source, enter space-separated origins with their scheme and enclose each one in double quotes. Example <code>"https://example.com" "https://trusted-site.com"</code>.', 'security-header-generator')); ?>
                     </li>
                     <li><?php esc_html_e('Learn more:', 'security-header-generator'); ?> <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy" target="_blank">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy</a></li>
                 </ul>
@@ -466,7 +485,7 @@ if (! current_user_can('manage_options')) {
 
 <div class="technical-section">
     <h3><?php esc_html_e('Technical Reference: CSP Directives', 'security-header-generator'); ?></h3>
-    <p><em><?php esc_html_e('This section provides technical details about each Content Security Policy directive. These are automatically generated based on the plugin configuration.', 'security-header-generator'); ?></em></p>
+    <p><em><?php esc_html_e('These descriptions explain the source, reporting, and sandbox directives available in the CSP settings.', 'security-header-generator'); ?></em></p>
     <ul class="the_list">
         <?php
         // the directives

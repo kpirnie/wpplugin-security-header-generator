@@ -47,72 +47,72 @@ if (! class_exists('KCP_CSPGEN_Configs')) {
                 'base-uri' => array(
                     'id' => 'generate_csp_custom_baseuri',
                     'title' => __('Base URI', 'security-header-generator'),
-                    'desc' => __('Restricts the URLs which can be used in a document\'s <base> element.', 'security-header-generator'),
+                    'desc' => __('Controls which URLs may set the base for relative links and resources. Use Self if the base URL must stay on your site, or None if you use no base element.', 'security-header-generator'),
                 ),
                 'child-src' => array(
                     'id' => 'generate_csp_custom_child',
                     'title' => __('Child Source', 'security-header-generator'),
-                    'desc' => __('Defines the valid sources for web workers and nested browsing contexts.', 'security-header-generator'),
+                    'desc' => __('Sets fallback sources for frames and workers. Configure Frame Source or Worker Source if either needs a different allowlist.', 'security-header-generator'),
                 ),
                 'connect-src' => array(
                     'id' => 'generate_csp_custom_connect',
                     'title' => __('Connect/Ajax/XHR Source', 'security-header-generator'),
-                    'desc' => __('Restricts the URLs which can be loaded using script interfaces', 'security-header-generator'),
+                    'desc' => __('Controls destinations that scripts can connect to through fetch, XMLHttpRequest, WebSockets, and similar APIs. Include the API hosts and WebSocket endpoints your site uses.', 'security-header-generator'),
                 ),
                 'default-src' => array(
                     'id' => 'generate_csp_custom_defaults',
                     'title' => __('Default Source', 'security-header-generator'),
-                    'desc' => __('Serves as a fallback for the other fetch directives.', 'security-header-generator'),
+                    'desc' => __('Sets the default allowlist for resource types with no more specific rule. Form Action, Frame Ancestors, and Base URI have their own rules.', 'security-header-generator'),
                 ),
                 'font-src' => array(
                     'id' => 'generate_csp_custom_fonts',
                     'title' => __('Font Source', 'security-header-generator'),
-                    'desc' => __('Specifies valid sources for fonts loaded using @font-face.', 'security-header-generator'),
+                    'desc' => __('Controls where web fonts can load from. Include the hosts that serve font files, which may differ from the hosts that serve the stylesheets.', 'security-header-generator'),
                 ),
                 'form-action' => array(
                     'id' => 'generate_csp_custom_forms',
                     'title' => __('Form Action', 'security-header-generator'),
-                    'desc' => __('Restricts the URLs which can be used as the target of form submissions.', 'security-header-generator'),
+                    'desc' => __('Controls where browser forms can submit. Include any external destinations your forms post to, such as a payment or signup provider.', 'security-header-generator'),
                 ),
                 'frame-src' => array(
                     'id' => 'generate_csp_custom_frames',
                     'title' => __('Frame Source', 'security-header-generator'),
-                    'desc' => __('Specifies valid sources for nested browsing contexts.', 'security-header-generator'),
+                    'desc' => __('Controls which pages your site can load in frames and iframes. Include video, map, and other embed providers you use.', 'security-header-generator'),
                 ),
                 'frame-ancestors' => array(
                     'id' => 'generate_csp_custom_frame_ancestors',
                     'title' => __('Frame Ancestors', 'security-header-generator'),
-                    'desc' => __('Specifies valid parents that may embed a page.', 'security-header-generator'),
+                    'desc' => __('Controls which sites may embed your page in a frame. Use Self for same-origin embedding or None to prevent framing entirely.', 'security-header-generator'),
                 ),
                 'img-src' => array(
                     'id' => 'generate_csp_custom_images',
                     'title' => __('Image Source', 'security-header-generator'),
-                    'desc' => __('Specifies valid sources of images and favicons.', 'security-header-generator'),
+                    'desc' => __('Controls which hosts can serve images and favicons. Include your media CDN or image proxy if you use one.', 'security-header-generator'),
                 ),
                 'manifest-src' => array(
                     'id' => 'generate_csp_custom_manifests',
                     'title' => __('Manifest Source', 'security-header-generator'),
-                    'desc' => __('Specifies valid sources of application manifest files.', 'security-header-generator'),
+                    'desc' => __('Controls where web app manifest files may load from. Include the manifest host if your site provides an installable web app.', 'security-header-generator'),
                 ),
                 'media-src' => array(
                     'id' => 'generate_csp_custom_media',
                     'title' => __('Media Source', 'security-header-generator'),
-                    'desc' => __('Specifies valid sources for loading media.', 'security-header-generator'),
+                    'desc' => __('Controls where audio and video files may load from. Use Frame Source for players embedded in an iframe.', 'security-header-generator'),
                 ),
                 'object-src' => array(
                     'id' => 'generate_csp_custom_objects',
                     'title' => __('Object Source', 'security-header-generator'),
-                    'desc' => __('Specifies valid sources for object, embed, and applet elements.', 'security-header-generator'),
+                    'desc' => __('Controls content loaded by object and embed elements. Use None if your site does not use these elements.', 'security-header-generator'),
                 ),
                 'report-to' => array(
                     'id' => 'generate_csp_report_to',
                     'title' => __('Report To', 'security-header-generator'),
-                    'desc' => __('The Content-Security-Policy Report-To HTTP response header field instructs the user agent to store reporting endpoints for an origin.', 'security-header-generator'),
+                    'desc' => __('Enter a name for the CSP reporting group, such as csp-endpoint. Enter the URL that receives reports in Reporting Endpoint URL.', 'security-header-generator'),
                 ),
                 'sandbox' => array(
                     'id' => 'generate_csp_custom_sandbox',
                     'title' => __('Sandbox', 'security-header-generator'),
-                    'desc' => __('Applies restrictions to a page\'s actions.', 'security-header-generator'),
+                    'desc' => __('Restricts what pages can do when at least one exception is selected. Check the exceptions the page needs, such as submitting forms or running scripts.', 'security-header-generator'),
                 ),
                 'script-src' => array(
                     'id' => 'generate_csp_custom_scripts',
@@ -147,7 +147,7 @@ if (! class_exists('KCP_CSPGEN_Configs')) {
                 'worker-src' => array(
                     'id' => 'generate_csp_custom_workers',
                     'title' => __('Worker Source', 'security-header-generator'),
-                    'desc' => __('Specifies valid sources for Worker scripts.', 'security-header-generator'),
+                    'desc' => __('Controls where dedicated workers, shared workers, and service workers may load from. Include the origin that serves their entry scripts.', 'security-header-generator'),
                 ),
             );
 

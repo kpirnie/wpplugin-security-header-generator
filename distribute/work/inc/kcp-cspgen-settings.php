@@ -418,20 +418,18 @@ if (! class_exists('KCP_CSPGEN_Settings')) {
                     // proceed with the rest
                 } else {
 
-                    // explain how the nonce option applies to inline tags
-                    $_description = $v['desc'];
+                    // describe the checkbox options separately from the source field
+                    $_description = __('Choose Self to include your site’s origin alongside the listed sources. Choose None to block all sources for this directive, overriding the source field and other checkboxes.', 'security-header-generator');
                     if (in_array($k, ['style-src', 'style-src-elem'], true)) {
-                        $_description .= ' ' . __('WordPress does not automatically add CSP nonces to inline styles. To use Nonce, print trusted style tags from your theme or plugin and set their nonce attribute to esc_attr(KCP_CSPGEN_Headers::get_csp_nonce()). Bypass full-page caching for responses that use a nonce.', 'security-header-generator');
+                        $_description = __('Nonce requires a matching attribute on style tags that your theme or plugin prints. See Documentation for the example.', 'security-header-generator');
                     } elseif (in_array($k, ['script-src', 'script-src-elem'], true)) {
-                        $_description .= ' ' . __('Nonce applies automatically to scripts printed through the WordPress inline script API. Bypass full-page caching for responses that use a nonce.', 'security-header-generator');
-                    }
-
-                    if (in_array($k, ['script-src', 'script-src-elem', 'style-src', 'style-src-elem'], true)) {
-                        $_description .= ' ' . __('When both Inline and Nonce are enabled on the same directive, browsers that support nonces ignore Inline.', 'security-header-generator');
-                    }
-
-                    if (in_array($k, ['script-src', 'script-src-elem'], true)) {
-                        $_description .= ' ' . __('Strict Dynamic causes supporting browsers to ignore script host and scheme sources, including Self. Authorize the initial scripts with a nonce or hash before enabling it. Source allowlists can still help older browsers.', 'security-header-generator');
+                        $_description = __('Nonce is added to inline scripts printed through the WordPress API. Use Strict Dynamic only when initial scripts are authorized by a nonce or hash.', 'security-header-generator');
+                    } elseif ($k === 'script-src-attr') {
+                        $_description = __('Inline allows event handlers such as onclick. Use None to block all inline event handlers.', 'security-header-generator');
+                    } elseif ($k === 'style-src-attr') {
+                        $_description = __('Inline allows style attributes on HTML elements. Use None to block all inline style attributes.', 'security-header-generator');
+                    } elseif ($k === 'default-src') {
+                        $_description .= ' ' . __('Eval and WASM Unsafe Eval apply to script execution when Script Source is omitted. Use WASM Unsafe Eval when you only need WebAssembly.', 'security-header-generator');
                     }
 
                     // add it to the array

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T14:21:14+00:00\n"
+"POT-Creation-Date: 2026-12-01T14:24:46+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: security-header-generator\n"
@@ -146,7 +146,7 @@ msgid "Settings Overview"
 msgstr ""
 
 #: work/doc.php:34
-msgid "Standard Security Headers Tab"
+msgid "Standard Headers Tab"
 msgstr ""
 
 #: work/doc.php:35
@@ -155,7 +155,7 @@ msgstr ""
 
 #: work/doc.php:38
 #: work/doc.php:353
-#: work/doc.php:458
+#: work/doc.php:477
 msgid "Apply to Admin"
 msgstr ""
 
@@ -168,7 +168,7 @@ msgid "Apply to the REST API"
 msgstr ""
 
 #: work/doc.php:46
-msgid "Choose whether to apply these headers to your WordPress REST API. <strong>NOTE:</strong> Because of how WordPress works, enabling this will also apply headers to the admin areas. Test thoroughly after enabling to ensure nothing breaks."
+msgid "Apply the configured headers to WordPress REST API responses. Enabling this also replaces the default WordPress REST CORS handler, so review your CORS settings if clients call the API from another origin."
 msgstr ""
 
 #: work/doc.php:50
@@ -197,7 +197,7 @@ msgstr ""
 #: work/doc.php:318
 #: work/doc.php:347
 #: work/doc.php:372
-#: work/doc.php:454
+#: work/doc.php:473
 msgid "Learn more:"
 msgstr ""
 
@@ -210,7 +210,7 @@ msgid "Cache Age:"
 msgstr ""
 
 #: work/doc.php:64
-msgid "How long (in seconds) browsers should remember to only use HTTPS. Default is 31536000 (1 year)."
+msgid "How long browsers should remember to use HTTPS, in seconds. The default is 31536000 (one year). To clear a cached HSTS policy for this host, keep HSTS enabled and save 0, then visit the site over HTTPS."
 msgstr ""
 
 #: work/doc.php:65
@@ -381,7 +381,7 @@ msgid "Force Downloads"
 msgstr ""
 
 #: work/doc.php:233
-msgid "Forces certain files to be downloaded rather than opened directly in the browser. This adds an extra layer of security for file handling."
+msgid "Sends the legacy X-Download-Options header, which controls how Internet Explorer handles file downloads."
 msgstr ""
 
 #: work/doc.php:241
@@ -389,7 +389,7 @@ msgid "Cross Domain Origins"
 msgstr ""
 
 #: work/doc.php:244
-msgid "Blocks cross-domain access for PDFs and Flash content embedded on your site. This prevents certain types of attacks using these file types."
+msgid "Sends the legacy X-Permitted-Cross-Domain-Policies header to clients that honor Adobe-style cross-domain policies."
 msgstr ""
 
 #: work/doc.php:255
@@ -397,7 +397,7 @@ msgid "Upgrade Insecure Requests"
 msgstr ""
 
 #: work/doc.php:258
-msgid "Automatically upgrades all insecure (HTTP) requests to secure (HTTPS) requests. This ensures all resources load securely even if old links reference HTTP."
+msgid "Instructs browsers to request eligible HTTP resources over HTTPS. The resource must be available over HTTPS."
 msgstr ""
 
 #: work/doc.php:269
@@ -457,7 +457,7 @@ msgid "Complete isolation from other origins (most secure)"
 msgstr ""
 
 #: work/doc.php:337
-msgid "Content Security Policy Tab"
+msgid "CSP Headers Tab"
 msgstr ""
 
 #: work/doc.php:338
@@ -513,179 +513,211 @@ msgid "The URL is also added to the policy as a <code>report-uri</code> directiv
 msgstr ""
 
 #: work/doc.php:376
-msgid "CSP Presets"
+msgid "Inline Script and Style Nonces"
 msgstr ""
 
 #: work/doc.php:378
-msgid "Quick start templates are available to help you configure CSP for common scenarios:"
+msgid "Enable Nonce for <code>script-src</code>, <code>script-src-elem</code>, <code>style-src</code>, or <code>style-src-elem</code>. When set, an element directive takes precedence over its base directive. Nonces apply to elements only, so inline event handlers and style attributes use their own rules."
 msgstr ""
 
-#: work/doc.php:380
-msgid "WordPress Core Only (Strict):"
+#: work/doc.php:379
+msgid "The plugin adds the nonce to scripts printed through the WordPress inline script API. Set the matching nonce yourself on trusted script or style tags printed directly by your theme or plugin. WordPress has no automatic nonce hook for inline styles."
 msgstr ""
 
 #: work/doc.php:381
+msgid "Use the current response’s nonce in your theme or plugin:"
+msgstr ""
+
+#: work/doc.php:384
+msgid "When Nonce and Inline are both enabled on a directive, browsers that support nonces ignore <code>unsafe-inline</code>. Bypass full-page caching for nonce-bearing responses so the header and markup use a fresh matching nonce."
+msgstr ""
+
+#: work/doc.php:388
+msgid "Trusted Types"
+msgstr ""
+
+#: work/doc.php:390
+msgid "Enable Require Trusted Types to require trusted values at supported JavaScript injection sinks. Start in Report Only mode and check your theme and plugins for violations before enforcing."
+msgstr ""
+
+#: work/doc.php:391
+msgid "Trusted Types Policy Names restricts which policies scripts can create. Enter space-separated policy names, leave it blank to omit the restriction, or enter <code>'none'</code> by itself to block policy creation."
+msgstr ""
+
+#: work/doc.php:395
+msgid "CSP Presets"
+msgstr ""
+
+#: work/doc.php:397
+msgid "Quick start templates are available to help you configure CSP for common scenarios:"
+msgstr ""
+
+#: work/doc.php:399
+msgid "WordPress Core Only (Strict):"
+msgstr ""
+
+#: work/doc.php:400
 #: work/inc/kcp-cspgen-presets.php:41
 msgid "Minimal external sources - only WordPress.org, Gravatar, and Google Fonts. Good starting point for basic sites."
 msgstr ""
 
-#: work/doc.php:384
+#: work/doc.php:403
 msgid "WooCommerce Compatible:"
 msgstr ""
 
-#: work/doc.php:385
+#: work/doc.php:404
 #: work/inc/kcp-cspgen-presets.php:46
 msgid "WordPress Core plus payment gateways (PayPal, Stripe), common WooCommerce extensions, and analytics."
 msgstr ""
 
-#: work/doc.php:388
+#: work/doc.php:407
 msgid "Page Builder Friendly:"
 msgstr ""
 
-#: work/doc.php:389
+#: work/doc.php:408
 #: work/inc/kcp-cspgen-presets.php:51
 msgid "WordPress Core plus Google Fonts, video embeds, CDN sources. Allows inline styles/scripts required for Elementor/Divi."
 msgstr ""
 
-#: work/doc.php:392
+#: work/doc.php:411
 msgid "Locked Down (Maximum Security):"
 msgstr ""
 
-#: work/doc.php:393
+#: work/doc.php:412
 #: work/inc/kcp-cspgen-presets.php:56
 msgid "Self only for most directives. No inline/eval. Minimal external sources. Best for static/admin-only sites."
 msgstr ""
 
-#: work/doc.php:396
+#: work/doc.php:415
 msgid "Development/Testing:"
 msgstr ""
 
-#: work/doc.php:397
+#: work/doc.php:416
 #: work/inc/kcp-cspgen-presets.php:61
 msgid "Permissive settings. Allows localhost and common development tools. Good for staging environments."
 msgstr ""
 
-#: work/doc.php:400
+#: work/doc.php:419
 msgid "Important:"
 msgstr ""
 
-#: work/doc.php:401
-msgid "Selecting a preset will immediately populate all CSP fields and clear any previous values. Make sure to save your current configuration before trying a preset if you want to keep it."
-msgstr ""
-
-#: work/doc.php:406
-msgid "Understanding CSP Directive Configuration"
-msgstr ""
-
-#: work/doc.php:408
-msgid "Each CSP directive (like script-src, style-src, etc.) has two configuration sections:"
-msgstr ""
-
-#: work/doc.php:410
-msgid "Source Field (Left Side):"
-msgstr ""
-
-#: work/doc.php:412
-msgid "Enter external domains that should be allowed for this type of resource"
-msgstr ""
-
-#: work/doc.php:413
-msgid "Example for scripts: <code>cdn.jsdelivr.net ajax.googleapis.com</code>"
-msgstr ""
-
-#: work/doc.php:414
-msgid "Separate multiple domains with spaces"
-msgstr ""
-
-#: work/doc.php:418
-msgid "Extra Settings Checkboxes (Right Side):"
-msgstr ""
-
 #: work/doc.php:420
-msgid "Allow resources from your own domain (recommended for most directives)"
-msgstr ""
-
-#: work/doc.php:421
-msgid "Allow inline styles/scripts embedded in your HTML. <strong>Warning:</strong> This reduces security and should only be used if necessary."
-msgstr ""
-
-#: work/doc.php:422
-msgid "Allow JavaScript eval() function. <strong>Warning:</strong> This reduces security and should only be used if necessary."
-msgstr ""
-
-#: work/doc.php:423
-msgid "Allow hashes in the source list to also match inline event handlers and <code>style</code> attributes. Script and style directives only."
-msgstr ""
-
-#: work/doc.php:424
-msgid "Include the first part of the offending code in violation reports, which makes blocked inline scripts/styles much easier to track down. Script and style directives only."
+msgid "Selecting a preset replaces the directive source fields and checkboxes in the form. Export your current settings first if you want to keep a copy."
 msgstr ""
 
 #: work/doc.php:425
-msgid "Trust scripts loaded by an already-trusted script. When used, browsers ignore domain allow-lists and <code>'self'</code> for this directive, so only use it with hashes or nonces. Script directives only."
-msgstr ""
-
-#: work/doc.php:426
-msgid "Allow WebAssembly to compile and run without allowing JavaScript eval(). Script directives only."
+msgid "Understanding CSP Directive Configuration"
 msgstr ""
 
 #: work/doc.php:427
-msgid "Block ALL sources for this directive (overrides everything else). Use this to completely disable a resource type."
+msgid "Source-list directives such as script-src and style-src have a source field and extra settings checkboxes."
 msgstr ""
 
-#: work/doc.php:436
-msgid "Permissions Policy Tab"
+#: work/doc.php:429
+msgid "Source Field (Left Side):"
+msgstr ""
+
+#: work/doc.php:431
+msgid "Enter external domains that should be allowed for this type of resource"
+msgstr ""
+
+#: work/doc.php:432
+msgid "Example for scripts: <code>cdn.jsdelivr.net ajax.googleapis.com</code>"
+msgstr ""
+
+#: work/doc.php:433
+msgid "Separate multiple domains with spaces"
 msgstr ""
 
 #: work/doc.php:437
-msgid "Permissions Policy (formerly Feature Policy) controls which browser features and APIs your website and embedded content can use. This prevents malicious scripts from accessing sensitive features like camera, microphone, or geolocation."
+msgid "Extra Settings Checkboxes (Right Side):"
+msgstr ""
+
+#: work/doc.php:439
+msgid "Include the same origin as the page, including its scheme, host, and port."
 msgstr ""
 
 #: work/doc.php:440
-msgid "Configure Permissions Policy"
+msgid "Allow inline styles/scripts embedded in your HTML. <strong>Warning:</strong> This reduces security and should only be used if necessary."
+msgstr ""
+
+#: work/doc.php:441
+msgid "Allow JavaScript string evaluation and WebAssembly compilation. Available on <code>script-src</code> and its <code>default-src</code> fallback."
+msgstr ""
+
+#: work/doc.php:442
+msgid "Allow hashes in the source list to also match inline event handlers and <code>style</code> attributes. Script and style directives only."
 msgstr ""
 
 #: work/doc.php:443
-msgid "Enable this to control browser feature permissions. For each feature, you can choose:"
+msgid "Include the first part of the offending code in violation reports, which makes blocked inline scripts/styles much easier to track down. Script and style directives only."
+msgstr ""
+
+#: work/doc.php:444
+msgid "Trust scripts loaded by an already-trusted script. When used, browsers ignore domain allow-lists and <code>'self'</code> for this directive, so only use it with hashes or nonces. Script directives only."
 msgstr ""
 
 #: work/doc.php:445
-msgid "Block this feature completely"
+msgid "Allow WebAssembly compilation. Choose either Eval or WASM Unsafe Eval on script-src or default-src."
 msgstr ""
 
 #: work/doc.php:446
+msgid "Block all sources for this directive. This overrides the source field and every other checkbox for the directive."
+msgstr ""
+
+#: work/doc.php:455
+msgid "Permissions Headers Tab"
+msgstr ""
+
+#: work/doc.php:456
+msgid "Permissions Policy (formerly Feature Policy) controls which browser features and APIs your website and embedded content can use. This prevents malicious scripts from accessing sensitive features like camera, microphone, or geolocation."
+msgstr ""
+
+#: work/doc.php:459
+msgid "Configure Permissions Policy"
+msgstr ""
+
+#: work/doc.php:462
+msgid "Enable this to control browser feature permissions. For each feature, you can choose:"
+msgstr ""
+
+#: work/doc.php:464
+msgid "Block this feature completely"
+msgstr ""
+
+#: work/doc.php:465
 msgid "Allow from any domain (least secure)"
 msgstr ""
 
-#: work/doc.php:447
+#: work/doc.php:466
 msgid "Only allow from your own domain (recommended)"
 msgstr ""
 
-#: work/doc.php:448
+#: work/doc.php:467
 msgid "Allow from specific domains you list"
 msgstr ""
 
-#: work/doc.php:452
-msgid "If you select \"Source\", enter full URLs with protocol: <code>https://example.com https://trusted-site.com</code>"
+#: work/doc.php:471
+msgid "For Source, enter space-separated origins with their scheme and enclose each one in double quotes. Example <code>\"https://example.com\" \"https://trusted-site.com\"</code>."
 msgstr ""
 
-#: work/doc.php:460
+#: work/doc.php:479
 msgid "Choose whether to apply Permissions Policy to your WordPress admin area as well as the public site."
 msgstr ""
 
-#: work/doc.php:468
+#: work/doc.php:487
 msgid "Technical Reference: CSP Directives"
 msgstr ""
 
-#: work/doc.php:469
-msgid "This section provides technical details about each Content Security Policy directive. These are automatically generated based on the plugin configuration."
+#: work/doc.php:488
+msgid "These descriptions explain the source, reporting, and sandbox directives available in the CSP settings."
 msgstr ""
 
-#: work/doc.php:487
+#: work/doc.php:506
 msgid "Technical Reference: Permissions Policy Directives"
 msgstr ""
 
-#: work/doc.php:488
+#: work/doc.php:507
 msgid "This section provides technical details about each Permissions Policy directive. Note that browser support varies by directive."
 msgstr ""
 
@@ -694,7 +726,7 @@ msgid "Base URI"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:50
-msgid "Restricts the URLs which can be used in a document's <base> element."
+msgid "Controls which URLs may set the base for relative links and resources. Use Self if the base URL must stay on your site, or None if you use no base element."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:54
@@ -702,7 +734,7 @@ msgid "Child Source"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:55
-msgid "Defines the valid sources for web workers and nested browsing contexts."
+msgid "Sets fallback sources for frames and workers. Configure Frame Source or Worker Source if either needs a different allowlist."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:59
@@ -710,7 +742,7 @@ msgid "Connect/Ajax/XHR Source"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:60
-msgid "Restricts the URLs which can be loaded using script interfaces"
+msgid "Controls destinations that scripts can connect to through fetch, XMLHttpRequest, WebSockets, and similar APIs. Include the API hosts and WebSocket endpoints your site uses."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:64
@@ -718,7 +750,7 @@ msgid "Default Source"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:65
-msgid "Serves as a fallback for the other fetch directives."
+msgid "Sets the default allowlist for resource types with no more specific rule. Form Action, Frame Ancestors, and Base URI have their own rules."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:69
@@ -726,7 +758,7 @@ msgid "Font Source"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:70
-msgid "Specifies valid sources for fonts loaded using @font-face."
+msgid "Controls where web fonts can load from. Include the hosts that serve font files, which may differ from the hosts that serve the stylesheets."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:74
@@ -734,7 +766,7 @@ msgid "Form Action"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:75
-msgid "Restricts the URLs which can be used as the target of form submissions."
+msgid "Controls where browser forms can submit. Include any external destinations your forms post to, such as a payment or signup provider."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:79
@@ -742,7 +774,7 @@ msgid "Frame Source"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:80
-msgid "Specifies valid sources for nested browsing contexts."
+msgid "Controls which pages your site can load in frames and iframes. Include video, map, and other embed providers you use."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:84
@@ -750,7 +782,7 @@ msgid "Frame Ancestors"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:85
-msgid "Specifies valid parents that may embed a page."
+msgid "Controls which sites may embed your page in a frame. Use Self for same-origin embedding or None to prevent framing entirely."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:89
@@ -758,7 +790,7 @@ msgid "Image Source"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:90
-msgid "Specifies valid sources of images and favicons."
+msgid "Controls which hosts can serve images and favicons. Include your media CDN or image proxy if you use one."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:94
@@ -766,7 +798,7 @@ msgid "Manifest Source"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:95
-msgid "Specifies valid sources of application manifest files."
+msgid "Controls where web app manifest files may load from. Include the manifest host if your site provides an installable web app."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:99
@@ -774,7 +806,7 @@ msgid "Media Source"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:100
-msgid "Specifies valid sources for loading media."
+msgid "Controls where audio and video files may load from. Use Frame Source for players embedded in an iframe."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:104
@@ -782,7 +814,7 @@ msgid "Object Source"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:105
-msgid "Specifies valid sources for object, embed, and applet elements."
+msgid "Controls content loaded by object and embed elements. Use None if your site does not use these elements."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:109
@@ -790,7 +822,7 @@ msgid "Report To"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:110
-msgid "The Content-Security-Policy Report-To HTTP response header field instructs the user agent to store reporting endpoints for an origin."
+msgid "Enter a name for the CSP reporting group, such as csp-endpoint. Enter the URL that receives reports in Reporting Endpoint URL."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:114
@@ -798,7 +830,7 @@ msgid "Sandbox"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:115
-msgid "Applies restrictions to a page's actions."
+msgid "Restricts what pages can do when at least one exception is selected. Check the exceptions the page needs, such as submitting forms or running scripts."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:119
@@ -854,7 +886,7 @@ msgid "Worker Source"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:150
-msgid "Specifies valid sources for Worker scripts."
+msgid "Controls where dedicated workers, shared workers, and service workers may load from. Include the origin that serves their entry scripts."
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:175
@@ -1110,7 +1142,7 @@ msgid "Application Settings"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:349
-#: work/inc/kcp-cspgen-settings.php:500
+#: work/inc/kcp-cspgen-settings.php:498
 msgid "Apply to Admin?"
 msgstr ""
 
@@ -1161,8 +1193,8 @@ msgstr ""
 #: work/inc/kcp-cspgen-settings.php:284
 #: work/inc/kcp-cspgen-settings.php:298
 #: work/inc/kcp-cspgen-settings.php:324
-#: work/inc/kcp-cspgen-settings.php:493
-#: work/inc/kcp-cspgen-settings.php:502
+#: work/inc/kcp-cspgen-settings.php:491
+#: work/inc/kcp-cspgen-settings.php:500
 msgid "Yes"
 msgstr ""
 
@@ -1173,8 +1205,8 @@ msgstr ""
 #: work/inc/kcp-cspgen-settings.php:285
 #: work/inc/kcp-cspgen-settings.php:299
 #: work/inc/kcp-cspgen-settings.php:325
-#: work/inc/kcp-cspgen-settings.php:494
-#: work/inc/kcp-cspgen-settings.php:503
+#: work/inc/kcp-cspgen-settings.php:492
+#: work/inc/kcp-cspgen-settings.php:501
 msgid "No"
 msgstr ""
 
@@ -1713,96 +1745,104 @@ msgstr ""
 msgid "The URL violation reports are sent to. Sends a Reporting-Endpoints header using the Report To name above, and adds a report-uri fallback for browsers that do not support report-to."
 msgstr ""
 
+#: work/inc/kcp-cspgen-settings.php:422
+msgid "Choose Self to include your site’s origin alongside the listed sources. Choose None to block all sources for this directive, overriding the source field and other checkboxes."
+msgstr ""
+
 #: work/inc/kcp-cspgen-settings.php:424
-msgid "WordPress does not automatically add CSP nonces to inline styles. To use Nonce, print trusted style tags from your theme or plugin and set their nonce attribute to esc_attr(KCP_CSPGEN_Headers::get_csp_nonce()). Bypass full-page caching for responses that use a nonce."
+msgid "Nonce requires a matching attribute on style tags that your theme or plugin prints. See Documentation for the example."
 msgstr ""
 
 #: work/inc/kcp-cspgen-settings.php:426
-msgid "Nonce applies automatically to scripts printed through the WordPress inline script API. Bypass full-page caching for responses that use a nonce."
+msgid "Nonce is added to inline scripts printed through the WordPress API. Use Strict Dynamic only when initial scripts are authorized by a nonce or hash."
+msgstr ""
+
+#: work/inc/kcp-cspgen-settings.php:428
+msgid "Inline allows event handlers such as onclick. Use None to block all inline event handlers."
 msgstr ""
 
 #: work/inc/kcp-cspgen-settings.php:430
-msgid "When both Inline and Nonce are enabled on the same directive, browsers that support nonces ignore Inline."
+msgid "Inline allows style attributes on HTML elements. Use None to block all inline style attributes."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:434
-msgid "Strict Dynamic causes supporting browsers to ignore script host and scheme sources, including Self. Authorize the initial scripts with a nonce or hash before enabling it. Source allowlists can still help older browsers."
+#: work/inc/kcp-cspgen-settings.php:432
+msgid "Eval and WASM Unsafe Eval apply to script execution when Script Source is omitted. Use WASM Unsafe Eval when you only need WebAssembly."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:491
+#: work/inc/kcp-cspgen-settings.php:489
 msgid "Generate a Feature Policy (aka Permissions-Policy)?"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:492
+#: work/inc/kcp-cspgen-settings.php:490
 msgid "Setting this will add another header to configure browser and frame permissions. See here for more information: <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Feature-Policy\" target=\"_blank\">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Feature-Policy</a><br /><br />NOTE:  Some of these features are not implemented for all browsers, and/or could be experimental.  Please read through that information and decide what features you need, and what audiences you need to apply to."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:501
+#: work/inc/kcp-cspgen-settings.php:499
 msgid "This will attempt to apply the Feature Policy Headers to the admin side of your site in addition to the front-end."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:513
+#: work/inc/kcp-cspgen-settings.php:511
 msgid "Allowed Policy Directives"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:516
+#: work/inc/kcp-cspgen-settings.php:514
 msgid "Select the policy directives you would like to allow, along with its origins. See here for more information: <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Feature-Policy#directives\" target=\"_blank\">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Feature-Policy#directives</a>"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:564
-#: work/inc/kcp-cspgen-settings.php:674
+#: work/inc/kcp-cspgen-settings.php:562
+#: work/inc/kcp-cspgen-settings.php:672
 msgid "None"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:565
+#: work/inc/kcp-cspgen-settings.php:563
 msgid "Any"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:566
-#: work/inc/kcp-cspgen-settings.php:673
+#: work/inc/kcp-cspgen-settings.php:564
+#: work/inc/kcp-cspgen-settings.php:671
 msgid "Self"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:567
+#: work/inc/kcp-cspgen-settings.php:565
 msgid "Source"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:575
+#: work/inc/kcp-cspgen-settings.php:573
 msgid "Source Domains"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:576
+#: work/inc/kcp-cspgen-settings.php:574
 msgid "Space-delimited list of allowed source URIs. Please make sure they include the http(s):// and each is enclosed in quotes."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:647
+#: work/inc/kcp-cspgen-settings.php:645
 msgid "Inline"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:652
+#: work/inc/kcp-cspgen-settings.php:650
 msgid "Eval"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:653
+#: work/inc/kcp-cspgen-settings.php:651
 msgid "WASM Unsafe Eval"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:658
+#: work/inc/kcp-cspgen-settings.php:656
 msgid "Unsafe Hashes"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:659
+#: work/inc/kcp-cspgen-settings.php:657
 msgid "Report Sample"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:664
+#: work/inc/kcp-cspgen-settings.php:662
 msgid "Strict Dynamic"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:669
+#: work/inc/kcp-cspgen-settings.php:667
 msgid "Nonce"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:685
+#: work/inc/kcp-cspgen-settings.php:683
 msgid "No Preset"
 msgstr ""
