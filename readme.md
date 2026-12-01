@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-orange.svg?style=for-the-badge&logo=opensourceinitiative&logoColor=white&labelColor=000)](LICENSE)
 
 [![PHP](https://img.shields.io/badge/Up%20To-php8.5-777BB4?logo=php&logoColor=white&style=for-the-badge&labelColor=000)](https://php.net)
-[![WordPress](https://img.shields.io/badge/Min.%20WP-6.0.9-3858e9?logo=wordpress&logoColor=white&style=for-the-badge&labelColor=000)](https://php.net)
+[![WordPress](https://img.shields.io/badge/Min.%20WP-6.0.9-3858e9?logo=wordpress&logoColor=white&style=for-the-badge&labelColor=000)](https://wordpress.org/)
 [![Kevin Pirnie](https://img.shields.io/badge/-KevinPirnie.com-000d2d?style=for-the-badge&labelColor=000&logoColor=white&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgPGNpcmNsZSBjeD0iMTIiIGN5PSIxMiIgcj0iMTAiLz4KICA8ZWxsaXBzZSBjeD0iMTIiIGN5PSIxMiIgcng9IjQuNSIgcnk9IjEwIi8+CiAgPGxpbmUgeDE9IjIiIHkxPSIxMiIgeDI9IjIyIiB5Mj0iMTIiLz4KICA8bGluZSB4MT0iNC41IiB5MT0iNi41IiB4Mj0iMTkuNSIgeTI9IjYuNSIvPgogIDxsaW5lIHgxPSI0LjUiIHkxPSIxNy41IiB4Mj0iMTkuNSIgeTI9IjE3LjUiLz4KPC9zdmc+Cg==)](https://kevinpirnie.com/)
 
 A comprehensive WordPress plugin that generates proper security HTTP response headers, creates Content Security Policy configurations, and sets browser permissions to help protect your website against various security threats.
@@ -17,21 +17,21 @@ The Security Header Generator plugin provides a simplified way to implement secu
 ## Features
 
 ### Security Headers
-- **Content Security Policy (CSP)** - Comprehensive CSP configuration with WordPress defaults
-- **Cross-Origin Resource Policy (CORP)** - Control how resources are shared across origins
+- **Content Security Policy (CSP)** - Comprehensive CSP configuration with presets, report-only mode, and violation reporting
+- **Cross-Origin Policies** - Configure Cross-Origin-Embedder-Policy, Cross-Origin-Opener-Policy, and Cross-Origin-Resource-Policy
 - **Permissions Policy** - Configure browser feature permissions
-- **Access Control Headers** - CORS configuration support
-- **Expect-CT Header** - Certificate Transparency enforcement
-- **Upgrade Insecure Requests** - Force HTTPS connections
+- **Access Control Headers** - Configure allowed origins, methods, credentials, request headers, exposed response headers, and preflight cache age
+- **Standard Headers** - Configure HSTS, frame and MIME-sniffing protections, and referrer policy
+- **Upgrade Insecure Requests** - Upgrade insecure resource requests to HTTPS
 
 ### Content Security Policy Directives
-- Complete support for all modern CSP directives including:
+- Supported CSP directives include:
   - `script-src`, `style-src`, `img-src`, `font-src`, `connect-src`
   - `child-src`, `manifest-src`, `object-src`, `worker-src`
   - `script-src-elem`, `script-src-attr`, `style-src-elem`, `style-src-attr`
   - `base-uri`, `sandbox`, and more
-- Unsafe inline and unsafe eval settings for each directive
-- WordPress defaults included for popular themes and plugins
+- Inline and Eval options, plus `unsafe-hashes`, `report-sample`, `strict-dynamic`, and `wasm-unsafe-eval` on applicable directives
+- Opt-in per-response nonces for script and style elements
 
 ### Browser Permissions
 - Configure permissions for modern browser APIs:
@@ -46,8 +46,7 @@ The Security Header Generator plugin provides a simplified way to implement secu
 - **Export/Import Settings** - Backup and restore your configurations
 - **Documentation** - Built-in help and guidance
 - **REST API Support** - Apply CSP headers to WordPress REST API
-- **Admin Separation** - Different header configurations for admin vs frontend
-- **Server Identity Removal** - Remove server advertising headers
+- **Admin Controls** - Choose whether to apply headers to the WordPress admin
 
 ## Installation
 
@@ -71,32 +70,36 @@ The Security Header Generator plugin provides a simplified way to implement secu
 
 ### Getting Started
 1. After activation, navigate to the plugin settings in your WordPress dashboard
-2. Start with the **Standard Security Header** tab to configure basic headers
-3. Use the **Content Security Policy** tab to configure CSP directives
+2. Start with the **Standard Headers** tab to configure basic headers
+3. Use the **CSP Headers** tab to configure CSP directives
 4. Check the **Documentation** tab for detailed guidance
 
 ### Content Security Policy Setup
-Setting up CSP can be complex and requires careful attention:
 
-1. **Initial Configuration**: Browse your website thoroughly and track all external resources
-2. **Add Sources**: Include all legitimate sources in the plugin's CSP settings
-3. **Test Thoroughly**: Save settings and test your site functionality
-4. **Iterate**: Repeat the process multiple times to catch all resources
-5. **Monitor**: Some external resources load their own dependencies that won't appear until parent resources are allowed
+1. In **CSP Headers**, enable **Generate the CSP?**. Choose a preset if you want a starting point. Available presets cover WordPress Core, WooCommerce, page builders, locked-down sites, and development.
+2. Enable **Report Only?** to see what the policy would block while your site continues to load normally. If **Upgrade Insecure Requests** is enabled, it is still enforced.
+3. To collect violations, enter a **Report To** group name and a **Reporting Endpoint URL**. The plugin sends a `Reporting-Endpoints` header for the group and includes `report-uri` as a fallback.
+4. Browse the site, review violations, and allow the sources it needs. Repeat as needed to catch dependencies loaded by scripts, stylesheets, and embeds. Turn off **Report Only?** when you are ready to enforce the policy.
 
-**Important**: CSP configuration may require multiple iterations. External resources like iframes, scripts, and stylesheets can pull in their own external dependencies that won't be visible until the parent items are properly configured.
+### Inline Script and Style Nonces
 
-### WordPress Defaults
-The plugin includes optimized WordPress defaults compatible with:
-- **Core WordPress** (versions 5.6.10+)
-- **Popular Themes**: Twenty Twenty series
-- **Popular Plugins**: Gravity Forms
+Enable **Nonce** on `script-src`, `script-src-elem`, `style-src`, or `style-src-elem`. An explicit `-elem` directive takes precedence over its base directive for elements. **Inline** still adds `'unsafe-inline'`. Browsers that support nonces ignore that keyword when the same directive also contains a nonce.
+
+The plugin adds the nonce to scripts rendered through WordPress's inline script attribute hook. Hardcoded script tags need the nonce added by the code that prints them. WordPress does not automatically add a nonce to inline styles. To enable **Nonce** for styles, print trusted `<style>` tags from your theme or plugin with the current response's nonce:
+
+```php
+<style nonce="<?php echo esc_attr(KCP_CSPGEN_Headers::get_csp_nonce()); ?>">
+    /* Your trusted CSS */
+</style>
+```
+
+Nonces apply to elements. Inline event handlers and `style=""` attributes are governed by their attribute directives. The plugin sends `Cache-Control: private, no-store` with nonce-bearing responses. Configure any full-page cache or CDN that can serve HTML before WordPress to bypass those pages.
 
 ## Requirements
 
-- **WordPress**: 5.6.10 or higher
-- **PHP**: 8.1 or higher (PHP 8.4 compatible)
-- **WordPress Version Tested**: Up to 6.9
+- **WordPress**: 6.0.9 or higher
+- **PHP**: 8.2 or higher
+- **Tested up to**: WordPress 7.2
 
 ## Frequently Asked Questions
 
@@ -106,8 +109,8 @@ This plugin provides a simplified way to set security headers for your website, 
 ### What is a Content Security Policy?
 A Content Security Policy is an added layer of security that helps detect and mitigate certain types of attacks, including Cross-Site Scripting (XSS) and data injection attacks.
 
-### How can I ensure all requests are sent via HTTPS?
-In the **Standard Security Header** tab, enable "upgrade insecure requests" and save your settings.
+### How can I upgrade insecure resource requests to HTTPS?
+In the **Standard Headers** tab, enable "upgrade insecure requests" and save your settings.
 
 ### Can I backup my settings?
 Yes! Use the **Export/Import Settings** tab to backup and restore your configurations.
@@ -142,7 +145,7 @@ This plugin implements security best practices and is regularly updated to maint
 
 ## License
 
-This plugin is licensed under the GPL v3 or later.
+The repository includes an [MIT license](LICENSE). The packaged WordPress plugin declares [GPL v3 or later](source/LICENSE).
 
 ---
 

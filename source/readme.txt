@@ -13,7 +13,12 @@ This plugin generates the proper security HTTP response headers to keep your sit
  
 == Description ==
  
-This plugin generates the proper security HTTP response headers, attempts to generate a valid Content Security Policy, and sets browser permissions if configured. 
+Configure security headers, Content Security Policy (CSP), and browser permissions from the WordPress dashboard.
+
+* Standard headers include HSTS, frame and MIME-sniffing protections, Referrer-Policy, cross-origin embedder, opener, and resource policies, and CORS controls.
+* CSP supports presets, report-only mode, violation reporting, and opt-in nonces for inline script and style elements. Applicable directives also offer `unsafe-hashes`, `report-sample`, `strict-dynamic`, and `wasm-unsafe-eval`.
+* Permissions-Policy controls access to browser features such as the camera, microphone, and geolocation.
+* Choose whether to apply headers to the WordPress admin and REST API. Export and import settings to back up and restore your configuration.
  
 == Installation ==
  
@@ -33,13 +38,21 @@ A Content Security Policy is an added layer of security that helps to detect and
  
 = How can I configure my Content Security Policy? =
 
-This is where it gets complicated. You will need to browser your website and track all external resources and types.  For an example, we have included WordPress defaults. Once you have done this initial tracking you can add the sources in the plugins Content Security Policy sources, and hit the 'Save' button.
+In the CSP Headers tab, enable Generate the CSP? and add the sources your site needs. You can start with a preset for WordPress Core, WooCommerce, page builders, locked-down sites, or development.
 
-Once you have initially configured it, I would recommend repeating the process above as many times as it takes to gather all of them. It can take quite a number of times to accomplish this, some external resources like iframes, scripts, and even stylesheets can pull in their own external items that will not show until the parent items are included.
+Turn on Report Only? to see what would be blocked before enforcing the policy. To collect violation reports, enter a Report To group name and a Reporting Endpoint URL. The plugin sends the Reporting-Endpoints header and includes report-uri as a fallback. Upgrade Insecure Requests stays enforced when enabled.
 
-= How can I ensure all requests are sent via https? =
+Browse the site, review the violations, and update your sources. Scripts, stylesheets, and embeds may load additional resources. Once the policy works for your site, turn off Report Only? to enforce it.
 
-In the Standard Security Header tab in the plugin settings, turn on the "upgrade insecure requests" and hit 'Save'.
+= How do CSP nonces work for inline scripts and styles? =
+
+Nonce is an opt-in option for `script-src`, `script-src-elem`, `style-src`, and `style-src-elem`. An explicit `-elem` directive takes precedence for elements. Inline still adds `'unsafe-inline'`, which browsers that support nonces ignore when the same directive also contains a nonce.
+
+Scripts rendered through the WordPress inline script attribute hook receive the nonce automatically. For hardcoded script tags and trusted inline style tags, your theme or plugin must set the nonce attribute using `esc_attr(KCP_CSPGEN_Headers::get_csp_nonce())`. WordPress does not automatically add nonces to inline style tags. Use the current response's nonce each time and configure full-page caches and CDNs to bypass responses that use it. Nonces apply to script and style elements. Inline event handlers and style attributes use their attribute directives.
+
+= How can I upgrade insecure resource requests to HTTPS? =
+
+In the Standard Headers tab, turn on Upgrade Insecure Requests and save your settings.
 
 = Is there any documentation? =
 
@@ -66,6 +79,10 @@ Please understand, I cannot generate the proper headers for you through the word
 5. Headers Set
  
 == Changelog ==
+
+= Unreleased =
+* Update: Tested up to WordPress 7.2
+* Add: Opt-in CSP nonces for inline script and style elements
 
 = 6.1.04 =
 * Verify: WP Core 7.1.2
