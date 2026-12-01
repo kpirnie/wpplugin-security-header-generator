@@ -2,14 +2,14 @@
 # This file is distributed under the MIT.
 msgid ""
 msgstr ""
-"Project-Id-Version: Security Header Generator 6.1.09\n"
+"Project-Id-Version: Security Header Generator 6.1.12\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/security-header-generator\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T13:43:57+00:00\n"
+"POT-Creation-Date: 2026-12-01T14:10:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: security-header-generator\n"
@@ -1110,7 +1110,7 @@ msgid "Application Settings"
 msgstr ""
 
 #: work/inc/kcp-cspgen-configs.php:349
-#: work/inc/kcp-cspgen-settings.php:470
+#: work/inc/kcp-cspgen-settings.php:500
 msgid "Apply to Admin?"
 msgstr ""
 
@@ -1160,8 +1160,9 @@ msgstr ""
 #: work/inc/kcp-cspgen-settings.php:275
 #: work/inc/kcp-cspgen-settings.php:284
 #: work/inc/kcp-cspgen-settings.php:298
-#: work/inc/kcp-cspgen-settings.php:463
-#: work/inc/kcp-cspgen-settings.php:472
+#: work/inc/kcp-cspgen-settings.php:324
+#: work/inc/kcp-cspgen-settings.php:493
+#: work/inc/kcp-cspgen-settings.php:502
 msgid "Yes"
 msgstr ""
 
@@ -1171,8 +1172,9 @@ msgstr ""
 #: work/inc/kcp-cspgen-settings.php:276
 #: work/inc/kcp-cspgen-settings.php:285
 #: work/inc/kcp-cspgen-settings.php:299
-#: work/inc/kcp-cspgen-settings.php:464
-#: work/inc/kcp-cspgen-settings.php:473
+#: work/inc/kcp-cspgen-settings.php:325
+#: work/inc/kcp-cspgen-settings.php:494
+#: work/inc/kcp-cspgen-settings.php:503
 msgid "No"
 msgstr ""
 
@@ -1612,175 +1614,195 @@ msgid "Sends the policy as Content-Security-Policy-Report-Only, so violations ar
 msgstr ""
 
 #: work/inc/kcp-cspgen-settings.php:296
-msgid "Apply it to the Admin?"
+msgid "Require Trusted Types?"
 msgstr ""
 
 #: work/inc/kcp-cspgen-settings.php:297
-msgid "This will attempt to apply the Content Security Policy Headers to the admin side of your site in addition to the front-end."
+msgid "Requires Trusted Types at supported JavaScript injection sinks. Start with Report Only to check theme and plugin compatibility before enforcing."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:311
-msgid "Apply a preset?"
+#: work/inc/kcp-cspgen-settings.php:310
+msgid "Trusted Types Policy Names"
 msgstr ""
 
 #: work/inc/kcp-cspgen-settings.php:312
+msgid "Enter a space-delimited list of policy names. Use * to allow any name, 'allow-duplicates' to permit repeated names, or 'none' by itself to block policy creation. Leave blank to omit the policy-name restriction."
+msgstr ""
+
+#: work/inc/kcp-cspgen-settings.php:322
+msgid "Apply it to the Admin?"
+msgstr ""
+
+#: work/inc/kcp-cspgen-settings.php:323
+msgid "This will attempt to apply the Content Security Policy Headers to the admin side of your site in addition to the front-end."
+msgstr ""
+
+#: work/inc/kcp-cspgen-settings.php:337
+msgid "Apply a preset?"
+msgstr ""
+
+#: work/inc/kcp-cspgen-settings.php:338
 msgid "Select a preset to start with..."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:339
+#: work/inc/kcp-cspgen-settings.php:365
 msgid "allow-downloads"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:340
+#: work/inc/kcp-cspgen-settings.php:366
 msgid "allow-downloads-without-user-activation"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:341
+#: work/inc/kcp-cspgen-settings.php:367
 msgid "allow-forms"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:342
+#: work/inc/kcp-cspgen-settings.php:368
 msgid "allow-modals"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:343
+#: work/inc/kcp-cspgen-settings.php:369
 msgid "allow-orientation-lock"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:344
+#: work/inc/kcp-cspgen-settings.php:370
 msgid "allow-pointer-lock"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:345
+#: work/inc/kcp-cspgen-settings.php:371
 msgid "allow-popups"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:346
+#: work/inc/kcp-cspgen-settings.php:372
 msgid "allow-popups-to-escape-sandbox"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:347
+#: work/inc/kcp-cspgen-settings.php:373
 msgid "allow-presentation"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:348
+#: work/inc/kcp-cspgen-settings.php:374
 msgid "allow-same-origin"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:349
+#: work/inc/kcp-cspgen-settings.php:375
 msgid "allow-scripts"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:350
+#: work/inc/kcp-cspgen-settings.php:376
 msgid "allow-storage-access-by-user-activation"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:351
+#: work/inc/kcp-cspgen-settings.php:377
 msgid "allow-top-navigation"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:352
+#: work/inc/kcp-cspgen-settings.php:378
 msgid "allow-top-navigation-by-user-activation"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:353
+#: work/inc/kcp-cspgen-settings.php:379
 msgid "allow-top-navigation-to-custom-protocols"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:383
+#: work/inc/kcp-cspgen-settings.php:409
 msgid "Reporting Endpoint URL"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:384
+#: work/inc/kcp-cspgen-settings.php:410
 msgid "The URL violation reports are sent to. Sends a Reporting-Endpoints header using the Report To name above, and adds a report-uri fallback for browsers that do not support report-to."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:398
+#: work/inc/kcp-cspgen-settings.php:424
 msgid "WordPress does not automatically add CSP nonces to inline styles. To use Nonce, print trusted style tags from your theme or plugin and set their nonce attribute to esc_attr(KCP_CSPGEN_Headers::get_csp_nonce()). Bypass full-page caching for responses that use a nonce."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:400
+#: work/inc/kcp-cspgen-settings.php:426
 msgid "Nonce applies automatically to scripts printed through the WordPress inline script API. Bypass full-page caching for responses that use a nonce."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:404
+#: work/inc/kcp-cspgen-settings.php:430
 msgid "When both Inline and Nonce are enabled on the same directive, browsers that support nonces ignore Inline."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:461
+#: work/inc/kcp-cspgen-settings.php:434
+msgid "Strict Dynamic causes supporting browsers to ignore script host and scheme sources, including Self. Authorize the initial scripts with a nonce or hash before enabling it. Source allowlists can still help older browsers."
+msgstr ""
+
+#: work/inc/kcp-cspgen-settings.php:491
 msgid "Generate a Feature Policy (aka Permissions-Policy)?"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:462
+#: work/inc/kcp-cspgen-settings.php:492
 msgid "Setting this will add another header to configure browser and frame permissions. See here for more information: <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Feature-Policy\" target=\"_blank\">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Feature-Policy</a><br /><br />NOTE:  Some of these features are not implemented for all browsers, and/or could be experimental.  Please read through that information and decide what features you need, and what audiences you need to apply to."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:471
+#: work/inc/kcp-cspgen-settings.php:501
 msgid "This will attempt to apply the Feature Policy Headers to the admin side of your site in addition to the front-end."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:483
+#: work/inc/kcp-cspgen-settings.php:513
 msgid "Allowed Policy Directives"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:486
+#: work/inc/kcp-cspgen-settings.php:516
 msgid "Select the policy directives you would like to allow, along with its origins. See here for more information: <a href=\"https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Feature-Policy#directives\" target=\"_blank\">https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Feature-Policy#directives</a>"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:534
-#: work/inc/kcp-cspgen-settings.php:640
+#: work/inc/kcp-cspgen-settings.php:564
+#: work/inc/kcp-cspgen-settings.php:674
 msgid "None"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:535
+#: work/inc/kcp-cspgen-settings.php:565
 msgid "Any"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:536
-#: work/inc/kcp-cspgen-settings.php:639
+#: work/inc/kcp-cspgen-settings.php:566
+#: work/inc/kcp-cspgen-settings.php:673
 msgid "Self"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:537
+#: work/inc/kcp-cspgen-settings.php:567
 msgid "Source"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:545
+#: work/inc/kcp-cspgen-settings.php:575
 msgid "Source Domains"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:546
+#: work/inc/kcp-cspgen-settings.php:576
 msgid "Space-delimited list of allowed source URIs. Please make sure they include the http(s):// and each is enclosed in quotes."
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:617
+#: work/inc/kcp-cspgen-settings.php:647
 msgid "Inline"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:618
+#: work/inc/kcp-cspgen-settings.php:652
 msgid "Eval"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:623
-msgid "Unsafe Hashes"
-msgstr ""
-
-#: work/inc/kcp-cspgen-settings.php:624
-msgid "Report Sample"
-msgstr ""
-
-#: work/inc/kcp-cspgen-settings.php:629
-msgid "Strict Dynamic"
-msgstr ""
-
-#: work/inc/kcp-cspgen-settings.php:630
+#: work/inc/kcp-cspgen-settings.php:653
 msgid "WASM Unsafe Eval"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:635
+#: work/inc/kcp-cspgen-settings.php:658
+msgid "Unsafe Hashes"
+msgstr ""
+
+#: work/inc/kcp-cspgen-settings.php:659
+msgid "Report Sample"
+msgstr ""
+
+#: work/inc/kcp-cspgen-settings.php:664
+msgid "Strict Dynamic"
+msgstr ""
+
+#: work/inc/kcp-cspgen-settings.php:669
 msgid "Nonce"
 msgstr ""
 
-#: work/inc/kcp-cspgen-settings.php:651
+#: work/inc/kcp-cspgen-settings.php:685
 msgid "No Preset"
 msgstr ""

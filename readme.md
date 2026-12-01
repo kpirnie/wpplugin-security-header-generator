@@ -127,7 +127,7 @@ Built-in documentation is available in the plugin settings under the **Documenta
 For general support questions, please visit the [WordPress.org plugin support forum](https://wordpress.org/support/plugin/security-header-generator/).
 
 ### Professional Support
-For complex CSP configurations or professional assistance, contact the developer at: https://kevp.us/contact
+For complex CSP configurations or professional assistance, contact the developer at: https://kevinpirnie.com/about-kevin-pirnie/lets-talk/
 
 **Note**: Due to the complexity and time required for proper CSP configuration, individual CSP setup assistance cannot be provided through the WordPress.org support forums.
 

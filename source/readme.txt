@@ -5,7 +5,7 @@ Tags: security, security headers, content security policy, permissions, permissi
 Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 6.1.09
+Stable tag: 6.1.12
 License: MIT
 License URI: https://opensource.org/license/mit
  
@@ -84,9 +84,12 @@ Please understand, I cannot generate the proper headers for you through the word
  
 == Changelog ==
 
-= 6.1.09 =
+= 6.1.12 =
 * Update: Tested up to WordPress 7.2
 * Add: Opt-in CSP nonces for inline script and style elements
+* Add: Opt-in Trusted Types CSP settings
+* Add: Enforce CSP checkbox compatibility rules
+* Add: GitHub contribution and security templates
 * Update: to MIT license
 * Update: readme
 

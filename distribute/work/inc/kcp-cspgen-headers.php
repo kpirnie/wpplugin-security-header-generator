@@ -46,6 +46,29 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
             return $_nonce ??= base64_encode(random_bytes(16));
         }
 
+        /**
+         * Validate the Trusted Types policy-name list.
+         *
+         * @access public
+         * @param mixed $_value The configured policy-name list.
+         * @return string The validated list or an empty string.
+         */
+        public static function sanitize_trusted_types_policies(mixed $_value): string
+        {
+
+            if (! is_string($_value)) {
+                return '';
+            }
+
+            // the policy names are case-sensitive and can contain percent signs
+            $_value = trim($_value, " \t");
+            $_expression = "(?:[A-Za-z0-9#=_/@.%-]+|\\*|'allow-duplicates')";
+
+            return $_value === "'none'" || preg_match("~\\A{$_expression}(?:[ \\t]+{$_expression})*\\z~", $_value)
+                ? $_value
+                : '';
+        }
+
         /** 
          * kp_process_headers
          * 
@@ -672,18 +695,37 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
                     $_unsafe = $_group[$_val['id'] . '_allow_unsafe'] ?? array();
                 }
 
-                // manage the "extras" flags
+                // none must be the only source expression
                 $_unsafe = (array) $_unsafe;
-                $_us = $this->manage_extras($_unsafe);
+                if (in_array(3, $_unsafe)) {
+                    $_ret .= $_key . " 'none'; ";
+                    continue;
+                }
+
+                // remove extras the browser cannot use on this directive
+                $_removed = array();
+                if (! in_array($_key, ['default-src', 'script-src'], true)) {
+                    $_removed = [2, 7];
+                }
+                if ($_key === 'script-src-attr') {
+                    $_removed[] = 6;
+                }
+
+                $_us = $this->manage_extras(array_diff($_unsafe, $_removed));
 
                 // only allow nonces on script and style elements
                 if (
-                    $_allow_nonce && in_array(8, $_unsafe) && ! in_array(3, $_unsafe)
+                    $_allow_nonce && in_array(8, $_unsafe)
                     && in_array($_key, ['script-src', 'script-src-elem', 'style-src', 'style-src-elem'], true)
                 ) {
                     $_us .= " 'nonce-" . self::get_csp_nonce() . "' ";
                     $_has_nonce = true;
                     $_nonce_scripts = $_nonce_scripts || in_array($_key, ['script-src', 'script-src-elem'], true);
+                }
+
+                // keep an existing restricted source list from falling back to another directive
+                if ($_us === '' && empty($_uris) && array_intersect($_unsafe, $_removed)) {
+                    $_us = " 'none' ";
                 }
 
                 // append it to the output string only if there is something to append
@@ -713,6 +755,17 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
 
                     return $_attributes;
                 });
+            }
+
+            // require trusted types at script sinks when enabled
+            if (filter_var(get_our_option('csp_require_trusted_types'), FILTER_VALIDATE_BOOLEAN)) {
+                $_ret .= "require-trusted-types-for 'script'; ";
+            }
+
+            // limit which trusted types policies can be created when configured
+            $_policies = self::sanitize_trusted_types_policies(get_our_option('csp_trusted_types_policies'));
+            if ($_policies !== '') {
+                $_ret .= 'trusted-types ' . $_policies . '; ';
             }
 
             // the reporting endpoint doubles as a report-uri fallback for browsers without report-to support
@@ -898,7 +951,7 @@ if (! class_exists('KCP_CSPGEN_Headers')) {
                     }
 
                     // check for the wasm unsafe eval
-                    if (in_array(7, $_extras)) {
+                    if (in_array(7, $_extras) && ! in_array(2, $_extras)) {
 
                         // append
                         $_us .= " 'wasm-unsafe-eval' ";
