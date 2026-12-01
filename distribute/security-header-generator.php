@@ -11,7 +11,7 @@ Author: Kevin C. Pirnie
 Author URI: https://kevinpirnie.com/
 Requires at least: 6.9
 Requires PHP: 8.2
-Version: 6.1.12
+Version: 6.1.14
 Text Domain: security-header-generator
 License: MIT
 License URI: https://opensource.org/license/mit
@@ -27,7 +27,7 @@ define('WPSH_DIRNAME', basename(dirname(__FILE__)));
 define('WPSH_FILENAME', basename(__FILE__));
 
 // setup the plugin version
-define('WPSH_VERSION', '6.1.12');
+define('WPSH_VERSION', '6.1.14');
 
 // Require our primary
 require(dirname(__FILE__) . '/work/common.php');

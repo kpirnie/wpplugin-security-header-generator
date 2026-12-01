@@ -1,8 +1,8 @@
 <?php return array(
     'root' => array(
         'name' => 'kevinpirnie/security-header-generator',
-        'pretty_version' => '6.1.12',
-        'version' => '6.1.12.0',
+        'pretty_version' => '6.1.14',
+        'version' => '6.1.14.0',
         'reference' => null,
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
@@ -20,8 +20,8 @@
             'dev_requirement' => false,
         ),
         'kevinpirnie/security-header-generator' => array(
-            'pretty_version' => '6.1.12',
-            'version' => '6.1.12.0',
+            'pretty_version' => '6.1.14',
+            'version' => '6.1.14.0',
             'reference' => null,
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
