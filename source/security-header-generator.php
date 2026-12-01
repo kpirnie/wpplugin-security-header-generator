@@ -9,9 +9,9 @@ Description: Generates proper security headers for the front-end & admin of your
 Plugin URI: https://kevinpirnie.com/blog/2021/10/13/wordpress-plugin-security-header-generator/
 Author: Kevin C. Pirnie
 Author URI: https://kevinpirnie.com/
-Requires at least: 6.0.9
+Requires at least: 6.9
 Requires PHP: 8.2
-Version: 6.1.04
+Version: 6.1.09
 Text Domain: security-header-generator
 License: MIT
 License URI: https://opensource.org/license/mit
@@ -27,7 +27,7 @@ define('WPSH_DIRNAME', basename(dirname(__FILE__)));
 define('WPSH_FILENAME', basename(__FILE__));
 
 // setup the plugin version
-define('WPSH_VERSION', '6.1.04');
+define('WPSH_VERSION', '6.1.09');
 
 // Require our primary
 require(dirname(__FILE__) . '/work/common.php');
